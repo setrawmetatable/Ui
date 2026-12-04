@@ -285,6 +285,15 @@ do --// UI Source
                     Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/Outfit-Medium.ttf"
                 }))
             end
+
+            setmetatable(Library, {
+                __index = function(_, Key)
+                    if Key == "Font" or Key == "BoldFont" then
+                        Library.LoadFonts()
+                        return rawget(Library, Key)
+                    end
+                end
+            })
         end
 
         Library.Exit = function(Self)
