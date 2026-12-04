@@ -274,15 +274,15 @@ do --// UI Source
             Library.LoadFonts = function()
                 MakeFolders()
 
-                rawset(Library, "Font", CustomFont:New("Verdana", 400, "Regular", {
-                    Id = "Verdana",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
+                rawset(Library, "Font", CustomFont:New("smallest_pixel", 400, "Regular", {
+                    Id = "smallest_pixel",
+                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/smallest_pixel-7.ttf"
                 }))
                 -- 
                 -- 
-                rawset(Library, "BoldFont", CustomFont:New("Verdana", 400, "Regular", {
-                    Id = "Verdana",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
+                rawset(Library, "BoldFont", CustomFont:New("Outfit-Medium", 400, "Regular", {
+                    Id = "Outfit-Medium",
+                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/Outfit-Medium.ttf"
                 }))
             end
         end
