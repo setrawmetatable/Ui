@@ -32,8 +32,8 @@ do --// UI Source
 
         Directory = "Nigalose",
         Folders = {
-            Assets = "/assets",
-            Configs = "/configs"
+            Assets = "/Assets",
+            Configs = "/Configs"
         },
 
         CursorEnabled = true,
@@ -274,14 +274,14 @@ do --// UI Source
             Library.LoadFonts = function()
                 MakeFolders()
 
-                rawset(Library, "Font", CustomFont:New("fs-tahoma-8px", 400, "Regular", {
-                    Id = "fs-tahoma-8px",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
+                rawset(Library, "Font", CustomFont:New("Verdana", 400, "Regular", {
+                    Id = "Verdana",
+                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/verdana.ttf"
                 }))
 
-                rawset(Library, "BoldFont", CustomFont:New("smallest_pixel", 400, "Regular", {
-                    Id = "smallest_pixel",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/smallest_pixel-7.ttf"
+                rawset(Library, "TahomaBold", CustomFont:New("Tahoma", 400, "Regular", {
+                    Id = "Tahoma",
+                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
                 }))
             end
 
@@ -2851,305 +2851,6 @@ do --// UI Source
                 return Keybind, Items
             end
 
-            Library.Watermark = function(Self, Params)
-                Params = Params or { }
-
-                local Watermark = {
-                    Name = Params.Name or Params.name or "Watermark",
-                    SubName = Params.SubName or Params.subname or "SubName",
-
-                    Items = { }
-                }
-
-                local Items = { } do
-                    Items["Watermark"] = Library:Create("Frame", {
-                        Name = "\0",
-                        Parent = Library.Holder.Instance,
-                        AnchorPoint = Vector2.new(0.5, 0),
-                        Position = UDim2.new(0.5, 0, 0, 5 + GuiInset),
-                        Size = UDim2.new(0, 0, 0, 20),
-                        BorderSizePixel = 0,
-                        AutomaticSize = Enum.AutomaticSize.X,
-                        BackgroundColor3 = Library.Theme["Background"]
-                    }):AddToTheme({BackgroundColor3 = 'Background'})
-
-                    Items["Watermark"]:MakeDraggable()
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 1"]
-                    }):AddToTheme({Color = 'Outline 1'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 3"],
-                        BorderOffset = UDim.new(0, 1)
-                    }):AddToTheme({Color = 'Outline 3'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 2"],
-                        BorderOffset = UDim.new(0, 2)
-                    }):AddToTheme({Color = 'Outline 2'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 4"],
-                        BorderOffset = UDim.new(0, 3)
-                    }):AddToTheme({Color = 'Outline 4'})
-
-                    Items["Title"] = Library:Create("Frame", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        AnchorPoint = Vector2.new(0, 1),
-                        BorderSizePixel = 0,
-                        Position = UDim2.new(0, -10, 0, 0),
-                        Size = UDim2.new(0, 0, 0, 21),
-                        ZIndex = -1,
-                        AutomaticSize = Enum.AutomaticSize.X,
-                        BackgroundColor3 = Library.Theme["Inline"]
-                    }):AddToTheme({BackgroundColor3 = 'Inline'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Title"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 1"]
-                    }):AddToTheme({Color = 'Outline 1'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Title"].Instance,
-                        ApplyStrokeMode = Enum.ApplyStrokeMode.Border,
-                        LineJoinMode = Enum.LineJoinMode.Miter,
-                        Color = Library.Theme["Outline 3"],
-                        BorderOffset = UDim.new(0, 1)
-                    }):AddToTheme({Color = 'Outline 3'})
-
-                    Items["_"] = Library:Create("Frame", {
-                        Name = "\0",
-                        Parent = Items["Title"].Instance,
-                        AnchorPoint = Vector2.new(0, 1),
-                        Position = UDim2.new(0, -8, 1, -2),
-                        Size = UDim2.new(1, 16, 0, 2),
-                        BorderSizePixel = 0,
-                        BackgroundColor3 = Library.Theme["Inline"]
-                    }):AddToTheme({BackgroundColor3 = 'Inline'})
-
-                    Library:Create("Frame", {
-                        Name = "\0",
-                        Parent = Items["_"].Instance,
-                        Position = UDim2.new(0, -1, 0, 0),
-                        Size = UDim2.new(0, 1, 0, 1),
-                        BorderSizePixel = 0,
-                        BackgroundColor3 = Library.Theme["Outline 1"]
-                    }):AddToTheme({BackgroundColor3 = 'Outline 1'})
-
-                    Library:Create("Frame", {
-                        Name = "\0",
-                        Parent = Items["_"].Instance,
-                        AnchorPoint = Vector2.new(1, 0),
-                        Position = UDim2.new(1, 1, 0, 0),
-                        Size = UDim2.new(0, 1, 0, 1),
-                        BorderSizePixel = 0,
-                        BackgroundColor3 = Library.Theme["Outline 1"]
-                    }):AddToTheme({BackgroundColor3 = 'Outline 1'})
-
-                    Library:Create("UIPadding", {
-                        Name = "\0",
-                        Parent = Items["Title"].Instance,
-                        PaddingRight = UDim.new(0, 8),
-                        PaddingLeft = UDim.new(0, 8)
-                    })
-
-                    Items["Text"] = Library:Create("TextLabel", {
-                        Name = "\0",
-                        FontFace = Library.BoldFont,
-                        TextSize = Library.FontSize,
-                        Parent = Items["Title"].Instance,
-                        RichText = true,
-                        TextColor3 = Library.Theme["Text"],
-                        Text = Watermark.Name,
-                        Size = UDim2.new(0, 0, 0, 15),
-                        AnchorPoint = Vector2.new(0, 0.5),
-                        BorderSizePixel = 0,
-                        BackgroundTransparency = 1,
-                        Position = UDim2.new(0, 0, 0.5, -2),
-                        AutomaticSize = Enum.AutomaticSize.X
-                    }):AddToTheme({TextColor3 = 'Text'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["Text"].Instance
-                    })
-
-                    Items["SubText"] = Library:Create("TextLabel", {
-                        Name = "\0",
-                        FontFace = Library.Font,
-                        TextSize = Library.FontSize,
-                        Parent = Items["Watermark"].Instance,
-                        RichText = true,
-                        TextColor3 = Library.Theme["Text"],
-                        Text = Watermark.SubName,
-                        Size = UDim2.new(0, 0, 0, 15),
-                        AnchorPoint = Vector2.new(0, 0.5),
-                        BorderSizePixel = 0,
-                        BackgroundTransparency = 1,
-                        Position = UDim2.new(0, 0, 0.5, 0),
-                        AutomaticSize = Enum.AutomaticSize.X
-                    }):AddToTheme({TextColor3 = 'Text'})
-
-                    Library:Create("UIStroke", {
-                        Name = "\0",
-                        Parent = Items["SubText"].Instance
-                    })
-
-                    Library:Create("UIPadding", {
-                        Name = "\0",
-                        Parent = Items["Watermark"].Instance,
-                        PaddingRight = UDim.new(0, 8),
-                        PaddingLeft = UDim.new(0, 8)
-                    })
-
-                    Watermark.Items = Items
-                end
-
-                function Watermark:Center()
-                    local AbsPos = Items["Watermark"].Instance.AbsolutePosition
-                    Items["Watermark"].Instance.AnchorPoint = Vector2.new(0, 0)
-                    task.wait()
-                    Items["Watermark"].Instance.Position = UDim2.new(0, AbsPos.X, 0, AbsPos.Y + GuiInset)
-                end
-
-                function Watermark:SetText(Text)
-                    Items["Text"].Instance.Text = tostring(Text)
-                end
-
-                local LastText
-
-                function Watermark:SetSubText(Text)
-                    Watermark.SubName = tostring(Text)
-                    LastText = nil
-                    Items["SubText"].Instance.Text = Watermark.SubName
-                end
-
-                function Watermark:SetVisibility(Bool)
-                    Items["Watermark"].Instance.Visible = Bool
-                end
-
-                Watermark.Widgets = { }
-                Watermark.Enabled = { }
-
-                function Watermark:AddWidget(Name, Callback, Default)
-                    for _, Widget in Watermark.Widgets do
-                        if Widget.Name == Name then
-                            Widget.Callback = Callback
-                            return Widget
-                        end
-                    end
-
-                    local Widget = { Name = Name, Callback = Callback }
-                    table.insert(Watermark.Widgets, Widget)
-                    Watermark.Enabled[Name] = Default ~= false
-
-                    local Dropdown = Library.WatermarkDropdown
-                    if Dropdown then
-                        Dropdown:Add(Name)
-
-                        local Current = table.clone(type(Dropdown.Value) == "table" and Dropdown.Value or { })
-                        if Watermark.Enabled[Name] and not table.find(Current, Name) then
-                            table.insert(Current, Name)
-                        end
-
-                        Dropdown:Set(Current)
-                    end
-
-                    return Widget
-                end
-
-                function Watermark:SetWidgets(List)
-                    for _, Widget in Watermark.Widgets do
-                        Watermark.Enabled[Widget.Name] = table.find(List, Widget.Name) ~= nil
-                    end
-                end
-
-                local Fps, Frames, Elapsed = 0, 0, 0
-                local PingItem
-                pcall(function()
-                    PingItem = game:GetService("Stats").Network.ServerStatsItem["Data Ping"]
-                end)
-
-                Watermark:AddWidget("FPS", function()
-                    return Fps .. " fps"
-                end)
-
-                Watermark:AddWidget("Ping", function()
-                    return (PingItem and math.floor(PingItem:GetValue() + 0.5) or 0) .. " ms"
-                end)
-
-                Watermark:AddWidget("Player", function()
-                    return LocalPlayer.Name
-                end)
-
-                Watermark:AddWidget("Time", function()
-                    return os.date("%H:%M:%S")
-                end, false)
-
-                Library:Connect(RunService.RenderStepped, function(DeltaTime)
-                    Frames += 1
-                    Elapsed += DeltaTime
-
-                    if Elapsed < 0.5 then
-                        return
-                    end
-
-                    Fps = math.floor(Frames / Elapsed + 0.5)
-                    Frames, Elapsed = 0, 0
-
-                    if not Items["Watermark"].Instance.Visible then
-                        return
-                    end
-
-                    local Parts = { Watermark.SubName }
-
-                    for _, Widget in Watermark.Widgets do
-                        if Watermark.Enabled[Widget.Name] then
-                            local Success, Value = pcall(Widget.Callback)
-
-                            if Success and Value ~= nil and Value ~= "" then
-                                table.insert(Parts, tostring(Value))
-                            end
-                        end
-                    end
-
-                    local Text = table.concat(Parts, " | ")
-
-                    if Text ~= LastText then
-                        LastText = Text
-                        Items["SubText"].Instance.Text = Text
-                    end
-                end)
-
-                Library.WatermarkObject = Watermark
-
-                Watermark:Center()
-
-                return setmetatable(Watermark, Library)
-            end
-
             Library.KeybindList = function(Self, Params)
                 Params = Params or { }
 
@@ -4532,31 +4233,6 @@ do --// UI Source
                 })
 
                 local CursorShown = false
-
-                Library:Connect(RunService.RenderStepped, function()
-                    local Open = Window.IsOpen or Library.ShowCursor
-                    local Show = Open and Library.CursorEnabled
-
-                    Modal.Instance.Visible = Open
-
-                    if Show ~= CursorShown then
-                        CursorShown = Show
-                        Cursor.Instance.Visible = Show
-
-                        if Show then
-                            Library.SavedMouseIcon = UserInputService.MouseIconEnabled
-                            UserInputService.MouseIconEnabled = false
-                        elseif Library.SavedMouseIcon ~= nil then
-                            UserInputService.MouseIconEnabled = Library.SavedMouseIcon
-                            Library.SavedMouseIcon = nil
-                        end
-                    end
-
-                    if Show then
-                        local Position = UserInputService:GetMouseLocation()
-                        Cursor.Instance.Position = UDim2.fromOffset(Position.X, Position.Y)
-                    end
-                end)
 
                 Window:Center()
                 return setmetatable(Window, Library)
@@ -6666,48 +6342,6 @@ do --// UI Source
                             end
                         })
 
-                        local WatermarkObject = Library.WatermarkObject
-
-                        if WatermarkObject then
-                            local WatermarkToggle = OtherSection:Toggle({
-                                Name = "watermark",
-                                Flag = "library_watermark",
-                                Default = true,
-                                Callback = function(Value)
-                                    WatermarkObject:SetVisibility(Value)
-                                end
-                            })
-
-                            if Library.OnWatermarkSettings then
-                                local WatermarkSettings = WatermarkToggle:Settings()
-                                Library.OnWatermarkSettings(WatermarkSettings)
-                                task.defer(function()
-                                    WatermarkSettings:SetOpen(WatermarkToggle.Value)
-                                end)
-                            end
-
-                            local WidgetNames, EnabledWidgets = { }, { }
-
-                            for _, Widget in WatermarkObject.Widgets do
-                                table.insert(WidgetNames, Widget.Name)
-
-                                if WatermarkObject.Enabled[Widget.Name] then
-                                    table.insert(EnabledWidgets, Widget.Name)
-                                end
-                            end
-
-                            Library.WatermarkDropdown = OtherSection:Dropdown({
-                                Name = "watermark widgets",
-                                Flag = "library_watermarkwidgets",
-                                Items = WidgetNames,
-                                Default = EnabledWidgets,
-                                Multi = true,
-                                Callback = function(Value)
-                                    WatermarkObject:SetWidgets(Value)
-                                end
-                            })
-                        end
-
                         if Library.KeyList then
                             OtherSection:Toggle({
                                 Name = "keybind list",
@@ -6718,15 +6352,6 @@ do --// UI Source
                                 end
                             })
                         end
-
-                        OtherSection:Toggle({
-                            Name = "custom cursor",
-                            Flag = "library_cursor",
-                            Default = true,
-                            Callback = function(Value)
-                                Library.CursorEnabled = Value
-                            end
-                        })
 
                         OtherSection:Dropdown({
                             Name = "notification position",
