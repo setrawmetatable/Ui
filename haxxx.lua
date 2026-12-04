@@ -279,7 +279,7 @@ do --// UI Source
                     Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/verdana.ttf"
                 }))
 
-                rawset(Library, "TahomaBold", CustomFont:New("Tahoma", 400, "Regular", {
+                rawset(Library, "Tahoma", CustomFont:New("Tahoma", 400, "Regular", {
                     Id = "Tahoma",
                     Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
                 }))
@@ -287,7 +287,7 @@ do --// UI Source
 
             setmetatable(Library, {
                 __index = function(_, Key)
-                    if Key == "Font" or Key == "BoldFont" then
+                    if Key == "Font" or Key == "Tahoma" then
                         Library.LoadFonts()
                         return rawget(Library, Key)
                     end
