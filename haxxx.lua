@@ -274,15 +274,14 @@ do --// UI Source
             Library.LoadFonts = function()
                 MakeFolders()
 
-                rawset(Library, "Font", CustomFont:New("smallest_pixel", 400, "Regular", {
-                    Id = "smallest_pixel",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/smallest_pixel-7.ttf"
+                rawset(Library, "Font", CustomFont:New("WindowsXPTAHOMA", 400, "Regular", {
+                    Id = "WindowsXPTAHOMA",
+                    Url = "https://raw.githubusercontent.com/d0inks/moon.lua/main/exec/fonts/WindowsXPTAHOMA.ttf"
                 }))
-                -- 
-                -- 
-                rawset(Library, "BoldFont", CustomFont:New("Outfit-Medium", 400, "Regular", {
-                    Id = "Outfit-Medium",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/Outfit-Medium.ttf"
+
+                rawset(Library, "BoldFont", CustomFont:New("Tahoma8PTBOLD", 400, "Regular", {
+                    Id = "Tahoma8PTBOLD",
+                    Url = "https://raw.githubusercontent.com/d0inks/moon.lua/main/exec/fonts/Tahoma8PTBOLD.ttf"
                 }))
             end
 
