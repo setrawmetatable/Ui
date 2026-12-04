@@ -276,12 +276,12 @@ do --// UI Source
 
                 rawset(Library, "Font", CustomFont:New("windows-xp-tahoma", 400, "Regular", {
                     Id = "windows-xp-tahoma",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/windows-xp-tahoma.ttf"
+                    Url = "https://raw.githubusercontent.com/setrawmetatable/Ui/refs/heads/main/Font/windows-xp-tahoma.ttf"
                 }))
 
                 rawset(Library, "BoldFont", CustomFont:New("smallest_pixel-7", 400, "Regular", {
                     Id = "smallest_pixel-7",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/smallest_pixel-7.ttf"
+                    Url = "https://raw.githubusercontent.com/setrawmetatable/Ui/refs/heads/main/Font/smallest_pixel-7.ttf"
                 }))
             end
 
