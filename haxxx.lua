@@ -276,23 +276,15 @@ do --// UI Source
 
                 rawset(Library, "Font", CustomFont:New("Verdana", 400, "Regular", {
                     Id = "Verdana",
-                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/verdana.ttf"
+                    Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
                 }))
-
-                rawset(Library, "Tahoma", CustomFont:New("Tahoma", 400, "Regular", {
-                    Id = "Tahoma",
+                -- 
+                -- 
+                rawset(Library, "BoldFont", CustomFont:New("Verdana", 400, "Regular", {
+                    Id = "Verdana",
                     Url = "https://github.com/setrawmetatable/Ui/raw/refs/heads/main/Font/fs-tahoma-8px.ttf"
                 }))
             end
-
-            setmetatable(Library, {
-                __index = function(_, Key)
-                    if Key == "Font" or Key == "Tahoma" then
-                        Library.LoadFonts()
-                        return rawget(Library, Key)
-                    end
-                end
-            })
         end
 
         Library.Exit = function(Self)
